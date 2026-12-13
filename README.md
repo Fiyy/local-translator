@@ -91,5 +91,8 @@ Ollama 运行时执行以下命令。它们使用临时的 Chrome 配置，不�
 
 测试需要 Node.js，并假定 Chrome 装在 `C:/Program Files/Google/Chrome/`。
 
+## 许可证
+本项目的代码使用 [MIT 许可证](LICENSE)。第三方代码和模型按各自的许可。
+
 ## 第三方代码
 `extension/vendor/pdfjs` 是 Mozilla 的 pdf.js（Apache-2.0），许可证在该文件夹内。
