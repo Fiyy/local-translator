@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>本地翻译</title>
+<link rel="stylesheet" href="ui.css">
+<body>
+<textarea id="text" aria-label="要翻译的文字" placeholder="输入或粘贴文字，按 Ctrl+Enter 翻译"></textarea>
+<label>翻译成 <select id="target"></select></label>
+<button id="go" class="main" type="button">翻译</button>
+<p id="status" class="status" role="status"></p>
+<div id="out" class="out"></div>
+<div class="row"><button id="copy" type="button">复制译文</button><button id="swap" type="button">译文放到上面</button></div>
+<script src="defaults.js"></script>
+<script src="sidepanel.js"></script>
+</body>
+</html>

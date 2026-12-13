@@ -1,0 +1,12 @@
+.lt-translation {
+  display: block !important;
+  margin: 0.25em 0 0.4em !important;
+  white-space: pre-wrap;
+}
+.lt-translation[data-lt="line"] { padding-left: 0.6em !important; border-left: 2px solid #4a90d9 !important; opacity: 0.92; }
+.lt-translation[data-lt="dashed"] { text-decoration: underline dashed #4a90d9 1px !important; text-underline-offset: 4px; }
+.lt-translation[data-lt="marker"] { background: rgba(255, 214, 64, 0.28) !important; padding: 0.1em 0.3em !important; border-radius: 3px; }
+.lt-translation[data-lt="blur"] { filter: blur(5px); transition: filter 0.15s; }
+.lt-translation[data-lt="blur"]:hover { filter: none; }
+.lt-translation.lt-short { display: inline !important; margin: 0 0 0 0.4em !important; padding: 0 !important; border: 0 !important; opacity: 0.75; }
+.lt-translation.lt-only { display: inline !important; margin: 0 !important; padding: 0 !important; border: 0 !important; opacity: 1; }

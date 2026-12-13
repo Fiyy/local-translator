@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>本地翻译 · 设置</title>
+<link rel="stylesheet" href="ui.css">
+<body class="options">
+<h1>本地翻译 · 设置</h1>
+<p id="saved" class="status" role="status"></p>
+
+<h2>在所有网站运行</h2>
+<p>悬停、划词、输入框、字幕、悬浮球和自动翻译需要这个权限。关闭后，插件只能在你点图标、右键或按快捷键时读取当前网页。两种情况下内容都只发给本机 Ollama。</p>
+<button id="perm" type="button"></button>
+
+<h2>网页翻译</h2>
+<label>翻译成 <select id="target"></select></label>
+<label>显示 <select id="mode"><option value="dual">双语对照</option><option value="only">仅译文</option></select></label>
+<label>译文样式 <select id="style"><option value="line">左侧竖线</option><option value="plain">无装饰</option><option value="dashed">虚线下划线</option><option value="marker">荧光底色</option><option value="blur">模糊，指向时显示（学外语用）</option></select></label>
+<label>范围 <select id="scope"><option value="main">正文（跳过导航、页脚和按钮）</option><option value="whole">整个网页</option></select></label>
+<label>翻译模型 <select id="model"></select></label>
+<label>图片和漫画模型 <select id="imageModel"></select></label>
+
+<h2>随手翻译</h2>
+<label>按住按键并指向段落时翻译 <input id="hover" type="checkbox"></label>
+<label>悬停按键 <select id="hoverKey"><option value="Control">Ctrl</option><option value="Alt">Alt</option><option value="Shift">Shift</option></select></label>
+<label>划词后显示“译”按钮 <input id="selection" type="checkbox"></label>
+<label>显示悬浮球 <input id="ball" type="checkbox"></label>
+<label>翻译视频字幕（先在播放器里打开原字幕） <input id="subtitles" type="checkbox"></label>
+<label>输入框里连按三次空格翻译 <input id="input" type="checkbox"></label>
+<label>输入框翻译成 <select id="inputTarget"></select></label>
+
+<h2>自动翻译</h2>
+<p class="note">每行一个网站，例如 elpais.com，子域名也算在内。</p>
+<p>总是翻译这些网站</p><textarea id="always" aria-label="总是翻译这些网站"></textarea>
+<p>永不打扰的网站</p><textarea id="never" aria-label="永不打扰的网站"></textarea>
+<p>总是翻译这些网站的漫画图片</p><textarea id="comics" aria-label="总是翻译这些网站的漫画图片"></textarea>
+<p>总是翻译这些语言的网页</p>
+<div id="alwaysLangs"></div>
+
+<h2>术语表</h2>
+<p class="note">每行一条，格式：原文=译文。例如 tabled=搁置。只在原文出现该词时使用。</p>
+<textarea id="glossary" aria-label="术语表"></textarea>
+
+<h2>快捷键</h2>
+<table><tbody id="keys"></tbody></table>
+<p class="note">没有显示按键的，是被别的插件占用或还没设置。</p>
+<button id="shortcuts" type="button">修改快捷键</button>
+<script src="defaults.js"></script>
+<script src="options.js"></script>
+</body>
+</html>

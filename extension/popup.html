@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>本地翻译</title>
+<link rel="stylesheet" href="ui.css">
+<body class="popup">
+<label title="玩游戏前关掉：立刻释放显存，并且不再载入模型">翻译模型 <span id="memory" class="note"></span><input id="power" type="checkbox" role="switch"></label>
+<label>翻译成 <select id="target"></select></label>
+<label>显示 <select id="mode"><option value="dual">双语对照</option><option value="only">仅译文</option></select></label>
+<label>模型 <select id="model"></select></label>
+<label>此网站 <select id="site"><option value="">手动翻译</option><option value="always">总是翻译</option><option value="never">永不打扰</option></select></label>
+<button id="go" class="main" type="button">翻译此页</button>
+<p id="status" class="status" role="status"></p>
+<div id="grant" class="grant" hidden>
+  悬停、划词、输入框、字幕、悬浮球和自动翻译，需要允许插件在所有网站运行。内容仍只发给本机 Ollama。
+  <div class="row"><button id="allow" type="button">开启这些功能</button></div>
+</div>
+<div class="row"><button id="whole" type="button">翻译整页</button><button id="side" type="button">侧边栏</button></div>
+<div class="row"><button id="comic" type="button">翻译漫画</button><button id="reader" type="button">打开文件</button></div>
+<label id="comicsRow">总是翻译此网站的漫画 <input id="comics" type="checkbox"></label>
+<p class="note">“打开文件”支持 PDF、EPUB、字幕和漫画。</p>
+<div class="row"><button id="options" type="button">设置</button></div>
+<script src="defaults.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

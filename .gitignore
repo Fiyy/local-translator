@@ -1,0 +1,6 @@
+*.gguf
+*.pem
+*.crx
+.env*
+node_modules/
+__pycache__/

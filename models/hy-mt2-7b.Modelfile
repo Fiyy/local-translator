@@ -1,0 +1,11 @@
+FROM ./hy-mt2-7b-fixed.gguf
+TEMPLATE """{{ if .System }}<|startoftext|>{{ .System }}<|extra_4|>{{ end }}{{ range $i, $m := .Messages }}{{ if eq $m.Role "user" }}{{ if not (and $.System (eq $i 1)) }}<|startoftext|>{{ end }}{{ $m.Content }}<|extra_0|>{{ else if eq $m.Role "assistant" }}{{ $m.Content }}<|eos|>{{ end }}{{ end }}"""
+PARAMETER stop "<|eos|>"
+PARAMETER stop "<|extra_5|>"
+PARAMETER stop "<|startoftext|>"
+PARAMETER temperature 0.7
+PARAMETER top_p 0.6
+PARAMETER top_k 20
+PARAMETER repeat_penalty 1.05
+PARAMETER num_ctx 4096
+PARAMETER num_predict 2048

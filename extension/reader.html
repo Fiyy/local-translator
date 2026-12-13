@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>本地翻译 · 阅读器</title>
+<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="content.css">
+<link rel="stylesheet" href="reader.css">
+<body class="reader">
+<header class="bar notranslate">
+  <button id="open" type="button">打开文件</button>
+  <input id="file" type="file" accept=".pdf,.epub,.srt,.vtt,.ass,.ssa,.cbz,.zip,.jpg,.jpeg,.png,.webp,.gif,.avif,.bmp" multiple hidden>
+  <strong id="name"></strong>
+  <span id="status" role="status"></span>
+  <button id="prev" type="button" hidden>上一章</button>
+  <select id="toc" aria-label="章节" hidden></select>
+  <button id="next" type="button" hidden>下一章</button>
+  <select id="encoding" aria-label="文字编码" hidden></select>
+  <button id="pause" type="button" hidden>暂停</button>
+  <button id="export" type="button" hidden>导出</button>
+  <select id="mode" aria-label="显示方式"><option value="dual">对照</option><option value="only">仅译文</option></select>
+  <select id="target" aria-label="翻译成"></select>
+</header>
+<form id="lock" class="card notranslate" hidden>
+  <label>这个 PDF 有密码 <input id="pass" type="password" autocomplete="off"></label>
+  <button class="main" type="submit">打开</button>
+</form>
+<div id="drop" class="card notranslate">
+  <p>把文件或文件夹拖到这里，或点“打开文件”。</p>
+  <p>PDF、EPUB、字幕（SRT、VTT、ASS）、漫画（CBZ、ZIP 或一批图片）</p>
+  <p class="note">文件只在这台电脑上处理，翻译由本机 Ollama 完成。</p>
+</div>
+<div id="pdf" class="notranslate"></div>
+<main id="book" hidden></main>
+<div id="comic" class="notranslate"></div>
+<table id="subs" class="notranslate" hidden><tbody></tbody></table>
+<script src="defaults.js"></script>
+<script src="content.js"></script>
+<script src="zip.js"></script>
+<script src="epub.js"></script>
+<script src="subs.js"></script>
+<script src="comic-page.js"></script>
+<script src="reader.js" type="module"></script>
+</body>
+</html>
