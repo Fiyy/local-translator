@@ -123,7 +123,7 @@
     const flush = () => {
       const parts = run.filter((n) => textOf(n).trim());
       // Links in a menu sit side by side with nothing between them: translate each on its own.
-      if (parts.length > 1 && parts.every((n) => n.nodeType === 1)) parts.forEach((n) => add(el, [n]));
+      if (parts.length > 1 && !/^(P|BLOCKQUOTE|FIGCAPTION)$/.test(el.tagName) && parts.every((n) => n.nodeType === 1 && n.localName === 'a')) parts.forEach((n) => add(el, [n]));
       else if (parts.length) add(el, run);
       run = [];
     };
