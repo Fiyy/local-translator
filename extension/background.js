@@ -65,6 +65,8 @@ async function setPower(on) {
     jobs.forEach((c) => c.abort());
     const s = await getSettings();
     for (const model of new Set([s.model, s.imageModel])) await unload(model);
+    // A request that was already loading the model can finish after this: look again a little later.
+    for (const wait of [3000, 10000]) setTimeout(async () => { if ((await getSettings()).paused) for (const model of new Set([s.model, s.imageModel])) unload(model); }, wait);
   }
   return power();
 }
