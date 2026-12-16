@@ -13,6 +13,8 @@
   const SKIP = 'script,style,noscript,template,pre,textarea,input,select,option,svg,math,canvas,video,audio,iframe,object,[contenteditable=""],[contenteditable="true"],[contenteditable="plaintext-only"],[translate="no"],.notranslate,.ytp-caption-window-container,.player-timedtext,.' + CLS;
   const FRAME = 'nav,footer,[role="navigation"],[role="contentinfo"],button,[role="button"]'; // left out unless the whole page is wanted
   const INLINE = new Set(['inline', 'contents', 'ruby']);
+  // Pages often make a styled word a little box (e.g. italics set to inline-block); with only words inside, it is still part of the sentence.
+  const WORD_BOX = new Set(['inline-block', 'inline-flex', 'inline-grid']);
   const CHUNK = 1200;
   const AHEAD = 3, BEHIND = 0.5; // screens translated in advance, below and above; pixels, as percentages would count the whole page
   const ACTIVE = 3; // paragraphs handed over at a time; the rest can still change places
@@ -113,7 +115,8 @@
     return out;
   }
   function isInline(el) {
-    if (!INLINE.has(getComputedStyle(el).display) || ![...el.children].every((c) => c.matches(SKIP) || isInline(c))) return false;
+    const d = getComputedStyle(el).display;
+    if (!(INLINE.has(d) || WORD_BOX.has(d)) || ![...el.children].every((c) => c.matches(SKIP) || isInline(c))) return false;
     const root = shadowOf(el); // e.g. <relative-time> inside a sentence counts as a word
     return !root || (!!el.textContent.trim() && [...root.children].every((c) => c.matches(SKIP) || isInline(c)));
   }

@@ -85,6 +85,7 @@
 Ollama 运行时执行以下命令。它们使用临时的 Chrome 配置，不碰日常使用的浏览器。
 - `node test/run.mjs`：网页翻译、隐私和网络锁。
 - `node test/order.mjs`：翻译顺序、预翻译范围和快速滚动。
+- `node test/inline.mjs`：句中带样式的词（斜体、引号、脚注）不会把句子拆开。
 - `node test/reader.mjs`：PDF 和电子书阅读器。样本文件由 `python test/make_fixtures.py` 生成。
 - `node test/files.mjs`：字幕文件和漫画，约 5 分钟。设 `SUBS=1` 只测字幕。样本需要 Pillow 和 Windows 自带字体。
 - `node test/features.mjs`：其余功能。设 `IMAGE=1` 会加测图片翻译。

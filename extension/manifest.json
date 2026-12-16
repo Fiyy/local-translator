@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "本地翻译",
-  "version": "0.4.2",
+  "version": "0.4.3",
   "description": "用本机 Ollama 翻译网页，内容不离开这台电脑。",
   "minimum_chrome_version": "120",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAvn1vn2MVbz1nCxt/3n/C87+GknqQQvrPQdjEEDXmjMII8piUPr31fP0CX5CnL487qF+3Ow4CtRkggoOkn8gWRGJ9YFUOfC6nkEFVY6VxG5bkDb3Q8+t+ymvlhkqtUMVSXQqK2BTpkKY786O3/wfGkCC//MYjyTEL04lvYudACF6Vxstif28zoANU7SDovJuZ6Ai2DRNiEAwhkpQDQuJH3pPpeYIQWUSEr9VF1pB/TvPn7I4dJ5uU2hsAH+BCcefz6HVcgVTun7Ps+lz2ctAZq9JrhEgnmeCjZdqoLJIVD8B6UDrHxDB9zZLtQphpqDH9pZrz6zpylkMtY6TVXxLNpQIDAQAB",
